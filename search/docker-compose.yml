@@ -1,0 +1,29 @@
+# SearXNG for quality-agents.
+#
+# Bound to 127.0.0.1 ONLY. This instance has its limiter disabled and must never
+# be reachable from the network — exposing it would make it an open proxy.
+services:
+  searxng:
+    image: docker.io/searxng/searxng:latest
+    container_name: quality-searxng
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8888:8080"
+    volumes:
+      - ./searxng:/etc/searxng:rw
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8888/
+      - SEARXNG_SECRET=${SEARXNG_SECRET:-changeme}
+      - UWSGI_WORKERS=8
+      - UWSGI_THREADS=4
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "1m"
+        max-file: "1"

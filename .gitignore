@@ -1,0 +1,9 @@
+.venv/
+/var/
+.DS_Store
+.env
+/.env.example
+.webui_secret_key
+__pycache__/
+*.pyc
+search/searxng/settings.yml
